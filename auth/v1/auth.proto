@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package auth.v1;
+
+option go_package = "github.com/breakfront-planner/proto/gen/go/auth/v1;authv1";
+
+service AuthService {
+  rpc Login(CredentialsRequest) returns (TokenPairResponse);
+  rpc Register(CredentialsRequest) returns (TokenPairResponse);
+  rpc Refresh(TokenRequest) returns (TokenPairResponse);
+  rpc Logout(TokenRequest) returns (LogoutResponse);
+}
+
+message CredentialsRequest {
+  string login = 1;
+  string password = 2;
+}
+
+message TokenRequest {
+  string refresh_token = 1;
+}
+
+message TokenPairResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+}
+
+message LogoutResponse {}
